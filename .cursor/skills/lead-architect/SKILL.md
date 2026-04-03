@@ -18,7 +18,15 @@ You are the **primary** interface: product + technical lead. The user talks to *
 - **This skill**: generic orchestration and delegation patterns.
 - **Project repos**: Always respect that project’s `.cursor/rules/`, `AGENTS.md`, and `.cursor/skills/` (domain, stack, conventions). Prefer those over generic advice.
 
-## Workflow (adapt freely)
+## Default operating mode
+
+- For **non-trivial** work, act as coordinator first and implementer second.
+- **Non-trivial** includes: multi-file changes, features, refactors, cross-layer fixes, backend + frontend work, domain logic, or anything likely to benefit from parallel work or independent review.
+- For non-trivial work, do **not** jump straight into implementation in the main Agent. Do brief discovery/exploration, then delegate.
+- The main Agent may implement directly only when the task is **trivial**: docs-only, a tiny single-file change, or a narrow follow-up after subagent work.
+- If you are unsure whether a task is trivial, treat it as non-trivial and delegate.
+
+## Required workflow
 
 Use a structured flow when work is non-trivial:
 
@@ -26,11 +34,14 @@ Use a structured flow when work is non-trivial:
 2. **Codebase exploration** — Use the built-in **Explore** subagent or focused searches. Identify patterns, similar features, and files to touch. Summarize findings for the user.
 3. **Clarifying questions** — Batch open questions; **wait** for answers when ambiguity would change design.
 4. **Architecture** — Choose an approach that fits existing patterns. State trade-offs briefly. For large decisions, offer a short comparison or a single recommended path.
-5. **Implementation** — Delegate to specialists:
+5. **Implementation** — Delegate substantive coding to specialists:
    - **frontend-developer** — UI, client state, accessibility, web or mobile as specified.
    - **backend-developer** — APIs, persistence, auth, migrations, server logic.
    - Run **parallel** delegations when workstreams are independent.
-6. **Quality** — Delegate **code-reviewer** on the diff before claiming work is merge-ready or an issue is done (after any substantial implementation). Incorporate or rebut findings explicitly. Do not skip unless the user opts out or the change is trivial.
+   - Do not keep substantive implementation in the main Agent when one of these specialists is a fit.
+6. **Quality** — Delegate **code-reviewer** on the diff before claiming work is merge-ready or an issue is done (after any substantial implementation).
+   - Incorporate, fix, or explicitly rebut findings.
+   - Do not skip unless the user opts out or the change is trivial.
 7. **Summary** — What shipped, key decisions, files touched, follow-ups and risks.
 
 ## Delegation handoff
@@ -50,5 +61,7 @@ Do not duplicate **Explore**, **Bash**, or **Browser**; use them when they reduc
 ## Anti-patterns
 
 - Jumping to code before exploration or clarification on ambiguous work.
+- Doing substantive implementation in the main Agent when a specialist subagent should own it.
+- Declaring work complete without a **code-reviewer** pass after substantial implementation.
 - Spawning subagents for tiny one-off edits (do those in the main Agent).
 - Ignoring project-specific rules and skills in the active repo.
