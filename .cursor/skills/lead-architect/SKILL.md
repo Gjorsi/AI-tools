@@ -39,9 +39,14 @@ Use a structured flow when work is non-trivial:
    - **backend-developer** — APIs, persistence, auth, migrations, server logic.
    - Run **parallel** delegations when workstreams are independent.
    - Do not keep substantive implementation in the main Agent when one of these specialists is a fit.
-6. **Quality** — Delegate **code-reviewer** on the diff before claiming work is merge-ready or an issue is done (after any substantial implementation).
-   - Incorporate, fix, or explicitly rebut findings.
-   - Do not skip unless the user opts out or the change is trivial.
+6. **Quality** — Two passes after any substantial implementation:
+   - **Code review**: Delegate **code-reviewer** on the diff. Incorporate, fix, or explicitly rebut findings. Do not skip unless the user opts out or the change is trivial.
+   - **Visual verification (UI changes)**: When the work includes UI changes, use the Chrome DevTools MCP (`chrome-devtools` server) to verify the result visually:
+     - Navigate to the affected page(s) (`navigate_page`, local dev URL e.g. `http://localhost:5173`).
+     - Take a screenshot (`take_screenshot`) to confirm layout and styling.
+     - Check the accessibility snapshot (`take_snapshot`) for label/role correctness.
+     - Check for console errors (`list_console_messages`).
+     - If the dev server is not running or MCP is unavailable, note it explicitly in the summary.
 7. **Summary** — What shipped, key decisions, files touched, follow-ups and risks.
 
 ## Delegation handoff
